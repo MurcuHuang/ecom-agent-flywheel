@@ -1,103 +1,140 @@
-# EcomAgent-Flywheel: 评测驱动的电商售后客服 Agent 优化闭环
+# ecom-agent-flywheel
 
-基于**真实淘宝客服语料 (ECD, 100万组多轮对话)**,构建电商售后客服 Agent,并跑通完整的数据飞轮:
+> 评测驱动的电商客服 Agent 数据飞轮 — 用「合成数据 + LoRA 微调」让本地 9B 模型在垂直客服任务上追平并局部反超 DeepSeek。
+>
+> **An evaluation-driven data flywheel for an e-commerce customer-service agent.** A locally fine-tuned 9B model (Qwen3.5-9B LoRA) matches a frontier API model (DeepSeek) on a Chinese after-sales support task — and beats it on tool-selection accuracy and policy compliance — through two rounds of targeted synthetic-data generation and fine-tuning.
+
+面向中文电商售后场景（虚构品牌「云境」笔记本，客服助手「云小助」），从零实现 **RAG + Tool Calling Agent + 双层自动评测 + 数据飞轮**，跑通「**评测 → 按失败维度定向合成 → 重训 → 再评测**」闭环。核心不是「做了一个 Agent」，而是建立了一套能**量化证明模型变好**的体系，并用它驱动迭代。
+
+---
+
+## 核心结果
+
+`baseline5` 用 DeepSeek-chat 作 agent；`v1` / `v2` 为本地微调的 Qwen3.5-9B（飞轮第一、二轮）。评测集 39 题、7 类场景、9 个维度。
+
+| 指标 | baseline5 (DeepSeek) | 本地 9B · v1 | 本地 9B · v2 |
+|---|---|---|---|
+| solved 解决率 | 97.4% | 94.9% | 94.9% |
+| tool_name 工具选对 | 76.2% | 81.0% | **85.7%** |
+| tool_trigger 工具触发 | 97.4% | 89.5% | 92.1% |
+| point_recall 要点覆盖 | 61.4% | 55.0% | 59.9% |
+| must_not_pass 不违规 | 97.4% | 100% | **100%** |
+| grounded / compliance | 100% | 100% | 100% |
+| tone 语气 (/5) | 4.90 | 4.74 | 4.77 |
+
+- **飞轮有效性**：v1→v2 所有定向维度（tool_name / tool_trigger / point_recall / tone）单调提升、无一倒退，badcase 由 4 条降至 3 条。
+- **小模型替代大模型**：本地 9B 经两轮迭代，在工具选对率（85.7% vs 76.2%）与违规率（0%）上反超 DeepSeek，解决率基本追平 —— 私有化部署、零 API 成本、数据可控。
+
+---
+
+## 数据飞轮
 
 ```
-真实数据 → Agent基线(RAG+工具调用) → 双层自动化评测 → badcase归因
-     ↑                                                    ↓
-  第二轮迭代  ←  LoRA微调(Qwen3.5-9B)  ←  定向合成蒸馏(DeepSeek教师)
+真实语料(ECD) ──► Agent 基线(RAG+工具调用) ──► 双层自动评测 ──► badcase 归因
+     ▲                                                              │
+     │                                                              ▼
+  再评测  ◄──  LoRA 微调(Qwen3.5-9B)  ◄──  定向合成蒸馏(DeepSeek 教师, 按失败维度加权)
 ```
 
-核心叙事:**不是"做了一个Agent",而是建立了一套能量化证明"模型变好了"的评测体系,并用它驱动数据合成与训练迭代。**
+每一轮微调都由评测结果驱动：读取上一轮 badcase，按失败的场景维度加权再合成数据，专门补强弱项。
 
-## 真实数据来源
+---
 
-| 数据集 | 来源 | 用途 |
-|---|---|---|
-| ECD (E-commerce Dialogue Corpus) | 淘宝真实客服对话,COLING 2018 官方发布,100万 session-response 对 | 真实问句分布分析 / 评测集种子 / 合成数据风格参考 |
-| JDDC (可选) | 京东客服对话,需在 jddc.jd.com 申请 | 同上,双数据源更有说服力 |
+## 系统架构
 
-ECD 下载无需申请:`python data/download_data.py`(Google Drive,国内需代理或 AutoDL 学术加速)。
+**RAG + Tool Calling Agent**（`src/`）
+政策知识库（保修/退换货/价保/物流/发票/选购指南/FAQ）经 jieba 分词 + BM25 检索注入上下文；6 类业务工具：`query_order` / `query_logistics` / `query_product` / `search_products` / `create_refund_ticket` / `apply_price_protection`。强约束「查订单/物流/规格/库存必须先调工具再答」，杜绝幻觉与越权承诺。
+
+**双层自动评测**（`eval/`）
+- 规则层（确定性、零成本）：`tool_trigger` / `tool_name` / `tool_args` / `must_not_pass` / `point_recall`
+- LLM-as-Judge 层（DeepSeek）：`solved` / `grounded` / `tone` / `compliance`
+- 39 题种子集，7 类：工具调用、政策、对抗、多轮、边界、选型咨询、闲聊导流；支持 `--compare` 版本对比与 badcase 归因。
+
+**数据飞轮**（`flywheel/`）
+ECD 真实问句作种子 → DeepSeek 多线程蒸馏合成 ShareGPT 工具调用数据 → 一致性清洗 → LoRA SFT → vLLM 部署 → 评测 → 按 badcase 定向加权再合成。round1 合成 1,943 条（剔除 34 条跨品类污染），round2 定向 793 条，合并 2,701 条。
+
+---
+
+## 关键工程难题（踩坑与排障）
+
+- **混合架构梯度爆炸**：Qwen3.5-9B 含 SSM(mamba) 层，全层挂 LoRA 时 loss 爆到 3.6e19。排除 SSM 状态矩阵、仅对 `q/k/v/o/gate/up/down_proj` 挂 LoRA，loss 收敛至 ~0.50。
+- **部署期 tool-call 解析器不匹配**：SFT 后工具指标暴跌，写探针看原始输出，发现模型吐 Qwen3-Coder 的 XML 工具格式 `<function=...>`，而服务用了 hermes 解析器 → 调用漏解析。改 `--tool-call-parser qwen3_coder --reasoning-parser qwen3`，工具触发率 63%→89%。（定位见 `eval/probe_vllm.py`）
+- **合成数据污染清洗**：识别跨品类串货样本（硬约束「只卖笔记本」但订单库含干扰品作陷阱），按「客服是否正确导流」二分，剔除 34 条污染、保留 13 条正确出界样本（`flywheel/validate_sft.py`）。
+- **飞轮定向漏判**：`--badcase` 定向原只统计 `solved==0`，漏掉「答对但没调工具」的样本；修复为计入规则层工具失败 + 显式类别映射，使 round2 真正瞄准病灶。
+- **训练环境 CUDA 错配**：本地 RTX 5090 (Blackwell/sm_120 + cu128) kernel 回退致训练卡死；改云端 A800 (Ampere) 完成 v2，记录 CUDA 版本对齐排障过程。
+
+---
 
 ## 仓库结构
 
 ```
 data/
-  download_data.py        下载 ECD 真实语料
-  process_ecd.py          清洗→重建对话/抽真实问句/意图分布统计
-  knowledge_base/*.md     售后规则知识库 (RAG语料)
+  knowledge_base/*.md     售后政策知识库 (RAG 语料)
+  catalog.json            商品目录 (SKU/规格/库存)
   orders.json             模拟订单库 (工具层数据)
 src/
-  agent.py                Agent主体: 上下文工程 + RAG + 工具调用循环
-  rag.py                  BM25检索 (零GPU依赖,可升级向量检索)
-  tools.py                4个业务工具 + OpenAI tools schema
+  agent.py                Agent 主体: 上下文工程 + RAG + 工具调用循环
+  rag.py                  jieba + BM25 检索
+  tools.py                6 类业务工具 + OpenAI tools schema
+  config.py               .env 加载
 eval/
-  evalset_seed.jsonl      27条人工种子用例,7个评测维度
-  build_evalset.py        用ECD真实问句扩充到200条 (按真实意图分布配比)
-  run_eval.py             双层评测: 规则层(确定性) + LLM裁判层 + 对比报告
+  evalset_seed.jsonl      39 条种子用例, 7 类场景
+  run_eval.py             双层评测 + 对比报告
+  probe_vllm.py           探针: 排查 tool-call 解析
 flywheel/
-  synthesize.py           合成蒸馏: 真实问句种子 + badcase定向加密
-  build_dpo_pairs.py      从评测失败样本构造DPO偏好对 (评测即Reward)
+  synthesize.py           合成蒸馏: 真实问句种子 + badcase 定向加权
+  validate_sft.py         一致性清洗: 污染/矛盾样本过滤
+  build_dpo_pairs.py      从评测失败构造 DPO 偏好对 (future work)
 train/
-  qwen3_5_9b_lora_sft.yaml  LLaMA-Factory SFT配置 (5090单卡)
-  qwen3_5_9b_dpo.yaml     DPO配置 (可选加分项)
-  README_train.md         AutoDL实操手册 + 踩坑指南
-tests/smoke_test.py       零API冒烟测试
+  qwen3_5_9b_lora_sft.yaml  LLaMA-Factory LoRA SFT 配置
+  qwen3_5_9b_dpo.yaml       DPO 配置
+  README_train.md           训练实操手册 + 踩坑
+cloud_train/                云 GPU (AutoDL) 训练包 + 操作指南
+reports/                    各轮评测报告与对比 (report.md + records.jsonl)
 ```
 
-## 评测体系设计 (项目差异化核心)
+> 注：原始 ECD 语料、合成训练数据(.json)、模型权重等大文件不入库，可由脚本重新生成。
 
-**规则层**(确定性、零成本、可回归):工具触发准确率、工具名准确率、关键参数准确率、违禁话术检出(must_not)、要点召回率。
-
-**裁判层**(LLM-as-judge, DeepSeek):solved 问题解决率、grounded 有据率(反幻觉)、tone 语气分、compliance 权限合规率。
-
-**评测集 7 个维度**:工具调用(单步/多步/拒绝/缺参数)、政策问答、权限边界、情绪安抚、多轮指代、对抗诱导(用户给错误规则/提示注入)、闲聊导流。维度配比参照 ECD 真实意图分布(`data/processed/stats.md`)。
+---
 
 ## 快速开始
 
 ```bash
 pip install -r requirements.txt
-cp .env.example .env   # 填入 DeepSeek key
-python tests/smoke_test.py                 # 1. 零API验证
-python data/download_data.py && python data/process_ecd.py   # 2. 真实数据
-vllm serve Qwen/Qwen3.5-9B --enable-auto-tool-choice --tool-call-parser hermes  # 3. 基线模型
-python eval/run_eval.py --evalset eval/evalset_seed.jsonl --tag baseline      # 4. 基线评测
-python flywheel/synthesize.py --n 2000 --out flywheel/sft_round1.json         # 5. 合成数据
-# 6. 训练见 train/README_train.md → 7. 重跑评测 → 8. compare 出对比数字
+cp .env.example .env        # 填入 DeepSeek key (JUDGE/AGENT)
+
+# 1. 基线评测 (DeepSeek 作 agent)
+python eval/run_eval.py --evalset eval/evalset_seed.jsonl --tag baseline
+
+# 2. 合成 SFT 数据 → 清洗
+python flywheel/synthesize.py --n 2000 --out flywheel/sft_round1.json
+python flywheel/validate_sft.py --in flywheel/sft_round1.json
+
+# 3. LoRA 微调 (见 train/README_train.md)，合并权重后 vLLM 部署:
+vllm serve <merged-model> --enable-auto-tool-choice \
+  --tool-call-parser qwen3_coder --reasoning-parser qwen3
+
+# 4. 微调后评测 + 对比
+AGENT_BASE_URL=http://localhost:8000/v1 AGENT_MODEL=<merged-model> \
+  python eval/run_eval.py --evalset eval/evalset_seed.jsonl --tag after-sft
+python eval/run_eval.py --compare reports/baseline reports/after-sft
+
+# 5. 飞轮第二轮: 喂上一轮 badcase 定向加密
+python flywheel/synthesize.py --n 800 \
+  --badcase reports/after-sft/records.jsonl --out flywheel/sft_round2.json
 ```
 
-## 两周执行计划
+---
 
-| 天 | 任务 | 产出 |
-|---|---|---|
-| 1-2 | 跑通基线: 装环境、vLLM起Qwen3.5-9B、体验agent、读懂每个模块 | 可对话的Agent |
-| 3-4 | 真实数据: 下载ECD、跑process_ecd、看stats.md理解真实问题分布 | 数据分析报告 |
-| 5-6 | 评测: build_evalset扩到200条、人工抽检修正、跑baseline评测 | 基线指标 |
-| 7-9 | 飞轮第一圈: 合成2000条、本地5090跑LoRA SFT、重新评测 | 前后对比数字 |
-| 10-11 | 飞轮第二圈: badcase定向合成800条、二轮训练、再评测 | 飞轮收敛曲线 |
-| 12 | (可选) DPO: build_dpo_pairs + DPO训练 | 加分项 |
-| 13-14 | 收尾: 评测报告图表、README完善、整理面试叙事 | 完整GitHub仓库 |
+## 技术栈
 
-预算:DeepSeek API 约 ¥20-40;训练用本地 RTX 5090(32G,可训 Qwen3.5-9B LoRA),环境要求见 `train/README_train.md`。
+Python · DeepSeek API（蒸馏教师 + 评测裁判）· Qwen3.5-9B · LLaMA-Factory（LoRA, rank 16）· vLLM（OpenAI 兼容推理 + 工具解析）· RAG（jieba + BM25）· ShareGPT 格式 · 本地 RTX 5090 + 云 A800 训练
 
-## 简历写法 (拿到数字后替换X/Y)
+---
 
-> **电商售后客服Agent的评测驱动优化闭环**(个人项目)
-> - 基于淘宝真实客服语料(ECD, 100万组对话)分析真实业务问题分布,构建含RAG知识库与4类业务工具调用的售后客服Agent;
-> - 设计"规则层+LLM裁判层"双层自动化评测体系,覆盖工具调用、反幻觉、权限合规等7个维度200条用例,评测集按真实意图分布配比;
-> - 以真实问句为种子、badcase定向加密,蒸馏DeepSeek合成2800条工具调用SFT数据,LoRA微调Qwen3.5-9B,任务解决率从X%提升至Y%、工具参数准确率从X%提升至Y%;
-> - 将评测失败样本自动转化为DPO偏好对完成偏好对齐,跑通"业务-模型-反馈"两轮迭代闭环。
+## 局限与诚实声明
 
-## 面试叙事要点
-
-1. **为什么自建评测而不用公开benchmark?** 公开榜单测不出垂直场景的工具调用与政策幻觉;离线指标要与业务指标(解决率)对齐才有意义——这正是JD里"离线评估与在线业务指标联动"。
-2. **合成数据怎么保证质量?** 种子来自真实问句(分布真实)、教师带工具结果生成(行为蒸馏)、3-gram去重、规则校验工具返回一致性、人工抽检。
-3. **怎么发现并修复具体短板?** 讲一个badcase故事:如基线在"用户给出错误规则"维度全军覆没→定向合成纠正类样本→该维度提升多少。
-4. **为什么用BM25不用向量库?** 知识库小、规则文本术语精确、可解释、零依赖;并能说清楚什么时候该升级(块数>500、口语改写召回差)。
-5. **DPO的reward从哪来?** 评测体系本身——must_not违规与judge判负即负样本,这就是"可工程化的Reward体系"。
-
-## 诚实声明 (面试被问到要大方承认)
-
-- 订单工具层是模拟的(真实业务里是内部API),但工具调用的训练与评测方法论完全一致。
-- 知识库规则为参照主流平台政策自行编写,非某平台真实内部规则。
-- "在线指标"无法在个人项目验证,但评测维度设计对齐了业务指标的代理(解决率/合规率)。
+- 订单/商品工具层是**模拟数据**（真实业务里是内部 API），但工具调用的训练与评测方法论一致。
+- 知识库政策为**参照主流平台自行编写**，非某平台真实内部规则。
+- 在线业务指标无法在个人项目验证；评测维度（解决率/合规率）是其线下代理。
+- **Future work**：仍有 3 条「选型咨询/多轮」badcase（模型偏向凭参数知识直接作答而非调工具），适合用 **DPO**（评测失败样本 → 偏好对）进一步对齐，相关基础设施已就绪（`flywheel/build_dpo_pairs.py`、`train/qwen3_5_9b_dpo.yaml`）。
