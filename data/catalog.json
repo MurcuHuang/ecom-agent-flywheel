@@ -1,0 +1,876 @@
+{
+  "brand": "云境",
+  "brand_en": "Yunjing",
+  "series": {
+    "Air": "轻薄商务本，重量<1.3kg，核显，OLED屏，续航>15h",
+    "Pro": "高性能本，独立显卡，游戏/生产力两用",
+    "Studio": "创意设计本，专业OLED屏，高色准，内容创作者首选",
+    "Go": "入门学生本，性价比优先，适合日常办公/学习"
+  },
+  "skus": {
+    "YJ-AIR13-U5-16-512-SLV": {
+      "sku_id": "YJ-AIR13-U5-16-512-SLV",
+      "name": "云境 Air 13",
+      "series": "Air",
+      "display": "13.3英寸 2.8K OLED 120Hz",
+      "cpu": "Intel Core Ultra 5 125H",
+      "gpu": "Intel Arc Graphics（核显）",
+      "ram": "16GB LPDDR5X 7467MHz",
+      "storage": "512GB PCIe 4.0 NVMe SSD",
+      "battery": "65Wh，续航约16小时",
+      "weight": "1.18kg",
+      "ports": [
+        "Thunderbolt4 x2",
+        "USB-A 3.2 x1",
+        "3.5mm音频"
+      ],
+      "os": "Windows 11 Home",
+      "color": "星云银",
+      "price": 5999,
+      "original_price": 6499,
+      "stock": 38,
+      "warranty": "整机保修1年，电池保修1年，屏幕保修1年",
+      "tags": [
+        "轻薄",
+        "OLED",
+        "长续航",
+        "商务"
+      ],
+      "refund_policy": "7天无理由退货，30天价保",
+      "customizable": false,
+      "certifications": [
+        "中国强制认证(3C)",
+        "节能认证"
+      ]
+    },
+    "YJ-AIR13-U5-16-512-BLK": {
+      "sku_id": "YJ-AIR13-U5-16-512-BLK",
+      "name": "云境 Air 13",
+      "series": "Air",
+      "display": "13.3英寸 2.8K OLED 120Hz",
+      "cpu": "Intel Core Ultra 5 125H",
+      "gpu": "Intel Arc Graphics（核显）",
+      "ram": "16GB LPDDR5X 7467MHz",
+      "storage": "512GB PCIe 4.0 NVMe SSD",
+      "battery": "65Wh，续航约16小时",
+      "weight": "1.18kg",
+      "ports": [
+        "Thunderbolt4 x2",
+        "USB-A 3.2 x1",
+        "3.5mm音频"
+      ],
+      "os": "Windows 11 Home",
+      "color": "深空黑",
+      "price": 5999,
+      "original_price": 6499,
+      "stock": 12,
+      "warranty": "整机保修1年，电池保修1年，屏幕保修1年",
+      "tags": [
+        "轻薄",
+        "OLED",
+        "长续航",
+        "商务"
+      ],
+      "refund_policy": "7天无理由退货，30天价保",
+      "customizable": false,
+      "certifications": [
+        "中国强制认证(3C)",
+        "节能认证"
+      ]
+    },
+    "YJ-AIR13-U7-16-1T-SLV": {
+      "sku_id": "YJ-AIR13-U7-16-1T-SLV",
+      "name": "云境 Air 13 高配版",
+      "series": "Air",
+      "display": "13.3英寸 2.8K OLED 120Hz",
+      "cpu": "Intel Core Ultra 7 155H",
+      "gpu": "Intel Arc Graphics（核显）",
+      "ram": "16GB LPDDR5X 7467MHz",
+      "storage": "1TB PCIe 4.0 NVMe SSD",
+      "battery": "65Wh，续航约15小时",
+      "weight": "1.18kg",
+      "ports": [
+        "Thunderbolt4 x2",
+        "USB-A 3.2 x1",
+        "3.5mm音频"
+      ],
+      "os": "Windows 11 Home",
+      "color": "星云银",
+      "price": 7499,
+      "original_price": 7999,
+      "stock": 24,
+      "warranty": "整机保修1年，电池保修1年，屏幕保修1年",
+      "tags": [
+        "轻薄",
+        "OLED",
+        "长续航",
+        "商务",
+        "大存储"
+      ],
+      "refund_policy": "7天无理由退货，30天价保",
+      "customizable": false,
+      "certifications": [
+        "中国强制认证(3C)",
+        "节能认证"
+      ]
+    },
+    "YJ-AIR14-U5-16-512-SLV": {
+      "sku_id": "YJ-AIR14-U5-16-512-SLV",
+      "name": "云境 Air 14",
+      "series": "Air",
+      "display": "14英寸 2.8K OLED 120Hz",
+      "cpu": "Intel Core Ultra 5 125H",
+      "gpu": "Intel Arc Graphics（核显）",
+      "ram": "16GB LPDDR5X 7467MHz",
+      "storage": "512GB PCIe 4.0 NVMe SSD",
+      "battery": "70Wh，续航约17小时",
+      "weight": "1.25kg",
+      "ports": [
+        "Thunderbolt4 x2",
+        "USB-A 3.2 x2",
+        "HDMI 2.1",
+        "3.5mm音频"
+      ],
+      "os": "Windows 11 Home",
+      "color": "星云银",
+      "price": 6499,
+      "original_price": 6999,
+      "stock": 56,
+      "warranty": "整机保修1年，电池保修1年，屏幕保修1年",
+      "tags": [
+        "轻薄",
+        "OLED",
+        "长续航",
+        "商务"
+      ],
+      "refund_policy": "7天无理由退货，30天价保",
+      "customizable": false,
+      "certifications": [
+        "中国强制认证(3C)",
+        "节能认证"
+      ]
+    },
+    "YJ-AIR14-U5-16-512-GOLD": {
+      "sku_id": "YJ-AIR14-U5-16-512-GOLD",
+      "name": "云境 Air 14",
+      "series": "Air",
+      "display": "14英寸 2.8K OLED 120Hz",
+      "cpu": "Intel Core Ultra 5 125H",
+      "gpu": "Intel Arc Graphics（核显）",
+      "ram": "16GB LPDDR5X 7467MHz",
+      "storage": "512GB PCIe 4.0 NVMe SSD",
+      "battery": "70Wh，续航约17小时",
+      "weight": "1.25kg",
+      "ports": [
+        "Thunderbolt4 x2",
+        "USB-A 3.2 x2",
+        "HDMI 2.1",
+        "3.5mm音频"
+      ],
+      "os": "Windows 11 Home",
+      "color": "砂岩金",
+      "price": 6499,
+      "original_price": 6999,
+      "stock": 0,
+      "warranty": "整机保修1年，电池保修1年，屏幕保修1年",
+      "tags": [
+        "轻薄",
+        "OLED",
+        "长续航",
+        "商务"
+      ],
+      "refund_policy": "7天无理由退货，30天价保",
+      "customizable": false,
+      "certifications": [
+        "中国强制认证(3C)",
+        "节能认证"
+      ]
+    },
+    "YJ-AIR14-U7-32-1T-SLV": {
+      "sku_id": "YJ-AIR14-U7-32-1T-SLV",
+      "name": "云境 Air 14 旗舰版",
+      "series": "Air",
+      "display": "14英寸 2.8K OLED 120Hz",
+      "cpu": "Intel Core Ultra 7 155H",
+      "gpu": "Intel Arc Graphics（核显）",
+      "ram": "32GB LPDDR5X 7467MHz",
+      "storage": "1TB PCIe 4.0 NVMe SSD",
+      "battery": "70Wh，续航约15小时",
+      "weight": "1.27kg",
+      "ports": [
+        "Thunderbolt4 x2",
+        "USB-A 3.2 x2",
+        "HDMI 2.1",
+        "3.5mm音频"
+      ],
+      "os": "Windows 11 Pro",
+      "color": "星云银",
+      "price": 8999,
+      "original_price": 9499,
+      "stock": 18,
+      "warranty": "整机保修1年，电池保修1年，屏幕保修1年",
+      "tags": [
+        "轻薄",
+        "OLED",
+        "大内存",
+        "专业"
+      ],
+      "refund_policy": "7天无理由退货，30天价保",
+      "customizable": false,
+      "certifications": [
+        "中国强制认证(3C)",
+        "节能认证"
+      ]
+    },
+    "YJ-AIR14-AMD-R7-16-512-SLV": {
+      "sku_id": "YJ-AIR14-AMD-R7-16-512-SLV",
+      "name": "云境 Air 14 AMD版",
+      "series": "Air",
+      "display": "14英寸 2.5K IPS 90Hz",
+      "cpu": "AMD Ryzen 7 8840U",
+      "gpu": "AMD Radeon 780M（核显）",
+      "ram": "16GB LPDDR5 6400MHz",
+      "storage": "512GB PCIe 4.0 NVMe SSD",
+      "battery": "70Wh，续航约14小时",
+      "weight": "1.29kg",
+      "ports": [
+        "USB-C 3.2 x2",
+        "USB-A 3.2 x2",
+        "HDMI 2.0",
+        "3.5mm音频",
+        "SD卡槽"
+      ],
+      "os": "Windows 11 Home",
+      "color": "星云银",
+      "price": 5499,
+      "original_price": 5999,
+      "stock": 43,
+      "warranty": "整机保修1年，电池保修1年，屏幕保修1年",
+      "tags": [
+        "轻薄",
+        "AMD",
+        "长续航",
+        "性价比"
+      ],
+      "refund_policy": "7天无理由退货，30天价保",
+      "customizable": false,
+      "certifications": [
+        "中国强制认证(3C)"
+      ]
+    },
+    "YJ-AIR14-AMD-R7-16-512-ROSE": {
+      "sku_id": "YJ-AIR14-AMD-R7-16-512-ROSE",
+      "name": "云境 Air 14 AMD版",
+      "series": "Air",
+      "display": "14英寸 2.5K IPS 90Hz",
+      "cpu": "AMD Ryzen 7 8840U",
+      "gpu": "AMD Radeon 780M（核显）",
+      "ram": "16GB LPDDR5 6400MHz",
+      "storage": "512GB PCIe 4.0 NVMe SSD",
+      "battery": "70Wh，续航约14小时",
+      "weight": "1.29kg",
+      "ports": [
+        "USB-C 3.2 x2",
+        "USB-A 3.2 x2",
+        "HDMI 2.0",
+        "3.5mm音频",
+        "SD卡槽"
+      ],
+      "os": "Windows 11 Home",
+      "color": "粉黛玫",
+      "price": 5499,
+      "original_price": 5999,
+      "stock": 27,
+      "warranty": "整机保修1年，电池保修1年，屏幕保修1年",
+      "tags": [
+        "轻薄",
+        "AMD",
+        "长续航",
+        "性价比"
+      ],
+      "refund_policy": "7天无理由退货，30天价保",
+      "customizable": false,
+      "certifications": [
+        "中国强制认证(3C)"
+      ]
+    },
+    "YJ-PRO14-U7-RTX4060-16-512-BLK": {
+      "sku_id": "YJ-PRO14-U7-RTX4060-16-512-BLK",
+      "name": "云境 Pro 14",
+      "series": "Pro",
+      "display": "14英寸 2.5K IPS 165Hz",
+      "cpu": "Intel Core Ultra 7 155H",
+      "gpu": "NVIDIA GeForce RTX 4060（8GB GDDR6）",
+      "ram": "16GB DDR5 5600MHz",
+      "storage": "512GB PCIe 4.0 NVMe SSD",
+      "battery": "80Wh，续航约8小时（轻度使用）",
+      "weight": "1.75kg",
+      "ports": [
+        "Thunderbolt4 x1",
+        "USB-A 3.2 x2",
+        "USB-C 3.2 x1",
+        "HDMI 2.1",
+        "SD卡槽",
+        "3.5mm音频"
+      ],
+      "os": "Windows 11 Home",
+      "color": "深空黑",
+      "price": 7999,
+      "original_price": 8499,
+      "stock": 31,
+      "warranty": "整机保修1年，电池保修1年，屏幕保修1年",
+      "tags": [
+        "游戏",
+        "高刷屏",
+        "独显",
+        "RTX4060"
+      ],
+      "refund_policy": "7天无理由退货，30天价保",
+      "customizable": false,
+      "certifications": [
+        "中国强制认证(3C)"
+      ]
+    },
+    "YJ-PRO14-U7-RTX4060-32-1T-BLK": {
+      "sku_id": "YJ-PRO14-U7-RTX4060-32-1T-BLK",
+      "name": "云境 Pro 14 高配版",
+      "series": "Pro",
+      "display": "14英寸 2.5K IPS 165Hz",
+      "cpu": "Intel Core Ultra 7 155H",
+      "gpu": "NVIDIA GeForce RTX 4060（8GB GDDR6）",
+      "ram": "32GB DDR5 5600MHz",
+      "storage": "1TB PCIe 4.0 NVMe SSD",
+      "battery": "80Wh，续航约8小时（轻度使用）",
+      "weight": "1.75kg",
+      "ports": [
+        "Thunderbolt4 x1",
+        "USB-A 3.2 x2",
+        "USB-C 3.2 x1",
+        "HDMI 2.1",
+        "SD卡槽",
+        "3.5mm音频"
+      ],
+      "os": "Windows 11 Home",
+      "color": "深空黑",
+      "price": 9999,
+      "original_price": 10499,
+      "stock": 22,
+      "warranty": "整机保修1年，电池保修1年，屏幕保修1年",
+      "tags": [
+        "游戏",
+        "高刷屏",
+        "独显",
+        "RTX4060",
+        "大内存"
+      ],
+      "refund_policy": "7天无理由退货，30天价保",
+      "customizable": false,
+      "certifications": [
+        "中国强制认证(3C)"
+      ]
+    },
+    "YJ-PRO14-U7-RTX4060-32-1T-SLV": {
+      "sku_id": "YJ-PRO14-U7-RTX4060-32-1T-SLV",
+      "name": "云境 Pro 14 高配版",
+      "series": "Pro",
+      "display": "14英寸 2.5K IPS 165Hz",
+      "cpu": "Intel Core Ultra 7 155H",
+      "gpu": "NVIDIA GeForce RTX 4060（8GB GDDR6）",
+      "ram": "32GB DDR5 5600MHz",
+      "storage": "1TB PCIe 4.0 NVMe SSD",
+      "battery": "80Wh，续航约8小时（轻度使用）",
+      "weight": "1.75kg",
+      "ports": [
+        "Thunderbolt4 x1",
+        "USB-A 3.2 x2",
+        "USB-C 3.2 x1",
+        "HDMI 2.1",
+        "SD卡槽",
+        "3.5mm音频"
+      ],
+      "os": "Windows 11 Home",
+      "color": "钛金银",
+      "price": 9999,
+      "original_price": 10499,
+      "stock": 8,
+      "warranty": "整机保修1年，电池保修1年，屏幕保修1年",
+      "tags": [
+        "游戏",
+        "高刷屏",
+        "独显",
+        "RTX4060",
+        "大内存"
+      ],
+      "refund_policy": "7天无理由退货，30天价保",
+      "customizable": false,
+      "certifications": [
+        "中国强制认证(3C)"
+      ]
+    },
+    "YJ-PRO14-U9-RTX4070-32-2T-BLK": {
+      "sku_id": "YJ-PRO14-U9-RTX4070-32-2T-BLK",
+      "name": "云境 Pro 14 旗舰版",
+      "series": "Pro",
+      "display": "14英寸 2.5K MiniLED 240Hz",
+      "cpu": "Intel Core Ultra 9 185H",
+      "gpu": "NVIDIA GeForce RTX 4070（8GB GDDR6）",
+      "ram": "32GB DDR5 6400MHz",
+      "storage": "2TB PCIe 4.0 NVMe SSD",
+      "battery": "99Wh，续航约7小时（轻度使用）",
+      "weight": "1.85kg",
+      "ports": [
+        "Thunderbolt4 x2",
+        "USB-A 3.2 x2",
+        "USB-C 3.2 x1",
+        "HDMI 2.1",
+        "SD卡槽",
+        "3.5mm音频"
+      ],
+      "os": "Windows 11 Pro",
+      "color": "深空黑",
+      "price": 13999,
+      "original_price": 14999,
+      "stock": 14,
+      "warranty": "整机保修2年，电池保修1年，屏幕保修2年",
+      "tags": [
+        "游戏",
+        "高刷屏",
+        "独显",
+        "RTX4070",
+        "顶配"
+      ],
+      "refund_policy": "7天无理由退货，30天价保",
+      "customizable": false,
+      "certifications": [
+        "中国强制认证(3C)"
+      ]
+    },
+    "YJ-PRO16-U7-RTX4060-16-512-BLK": {
+      "sku_id": "YJ-PRO16-U7-RTX4060-16-512-BLK",
+      "name": "云境 Pro 16",
+      "series": "Pro",
+      "display": "16英寸 2.5K IPS 165Hz",
+      "cpu": "Intel Core Ultra 7 155H",
+      "gpu": "NVIDIA GeForce RTX 4060（8GB GDDR6）",
+      "ram": "16GB DDR5 5600MHz",
+      "storage": "512GB PCIe 4.0 NVMe SSD",
+      "battery": "99Wh，续航约9小时（轻度使用）",
+      "weight": "2.1kg",
+      "ports": [
+        "Thunderbolt4 x1",
+        "USB-A 3.2 x3",
+        "USB-C 3.2 x1",
+        "HDMI 2.1",
+        "SD卡槽",
+        "RJ45网口",
+        "3.5mm音频"
+      ],
+      "os": "Windows 11 Home",
+      "color": "深空黑",
+      "price": 8999,
+      "original_price": 9499,
+      "stock": 29,
+      "warranty": "整机保修1年，电池保修1年，屏幕保修1年",
+      "tags": [
+        "游戏",
+        "大屏",
+        "高刷屏",
+        "独显",
+        "RTX4060"
+      ],
+      "refund_policy": "7天无理由退货，30天价保",
+      "customizable": false,
+      "certifications": [
+        "中国强制认证(3C)"
+      ]
+    },
+    "YJ-PRO16-U9-RTX4070-32-1T-BLK": {
+      "sku_id": "YJ-PRO16-U9-RTX4070-32-1T-BLK",
+      "name": "云境 Pro 16 高配版",
+      "series": "Pro",
+      "display": "16英寸 2.5K MiniLED 240Hz",
+      "cpu": "Intel Core Ultra 9 185H",
+      "gpu": "NVIDIA GeForce RTX 4070（8GB GDDR6）",
+      "ram": "32GB DDR5 6400MHz",
+      "storage": "1TB PCIe 4.0 NVMe SSD",
+      "battery": "99Wh，续航约8小时（轻度使用）",
+      "weight": "2.2kg",
+      "ports": [
+        "Thunderbolt4 x2",
+        "USB-A 3.2 x3",
+        "USB-C 3.2 x1",
+        "HDMI 2.1",
+        "SD卡槽",
+        "RJ45网口",
+        "3.5mm音频"
+      ],
+      "os": "Windows 11 Pro",
+      "color": "深空黑",
+      "price": 14999,
+      "original_price": 15999,
+      "stock": 11,
+      "warranty": "整机保修2年，电池保修1年，屏幕保修2年",
+      "tags": [
+        "游戏",
+        "大屏",
+        "高刷屏",
+        "独显",
+        "RTX4070"
+      ],
+      "refund_policy": "7天无理由退货，30天价保",
+      "customizable": false,
+      "certifications": [
+        "中国强制认证(3C)"
+      ]
+    },
+    "YJ-PRO16-U9-RTX4090-64-2T-BLK": {
+      "sku_id": "YJ-PRO16-U9-RTX4090-64-2T-BLK",
+      "name": "云境 Pro 16 至尊版",
+      "series": "Pro",
+      "display": "16英寸 4K MiniLED 240Hz",
+      "cpu": "Intel Core Ultra 9 185H",
+      "gpu": "NVIDIA GeForce RTX 4090（16GB GDDR6）",
+      "ram": "64GB DDR5 6400MHz",
+      "storage": "2TB PCIe 5.0 NVMe SSD",
+      "battery": "99Wh，续航约6小时（轻度使用）",
+      "weight": "2.5kg",
+      "ports": [
+        "Thunderbolt4 x2",
+        "USB-A 3.2 x3",
+        "USB-C 3.2 x1",
+        "HDMI 2.1",
+        "SD卡槽",
+        "RJ45网口",
+        "3.5mm音频"
+      ],
+      "os": "Windows 11 Pro",
+      "color": "深空黑",
+      "price": 22999,
+      "original_price": 24999,
+      "stock": 5,
+      "warranty": "整机保修2年，电池保修1年，屏幕保修2年",
+      "tags": [
+        "游戏",
+        "大屏",
+        "4K",
+        "RTX4090",
+        "顶配",
+        "专业渲染"
+      ],
+      "refund_policy": "7天无理由退货，30天价保",
+      "customizable": false,
+      "certifications": [
+        "中国强制认证(3C)"
+      ]
+    },
+    "YJ-STUDIO16-U9-RTX4080-32-2T-GRAY": {
+      "sku_id": "YJ-STUDIO16-U9-RTX4080-32-2T-GRAY",
+      "name": "云境 Studio 16",
+      "series": "Studio",
+      "display": "16英寸 4K OLED 120Hz，DCI-P3 100%，ΔE<1",
+      "cpu": "Intel Core Ultra 9 185H",
+      "gpu": "NVIDIA GeForce RTX 4080（12GB GDDR6）",
+      "ram": "32GB DDR5 6400MHz",
+      "storage": "2TB PCIe 5.0 NVMe SSD",
+      "battery": "99Wh，续航约7小时（轻度使用）",
+      "weight": "1.95kg",
+      "ports": [
+        "Thunderbolt4 x2",
+        "USB-A 3.2 x2",
+        "USB-C 3.2 x1",
+        "HDMI 2.1",
+        "SD卡槽",
+        "3.5mm音频"
+      ],
+      "os": "Windows 11 Pro",
+      "color": "陨石灰",
+      "price": 18999,
+      "original_price": 20999,
+      "stock": 9,
+      "warranty": "整机保修2年，电池保修1年，屏幕保修2年（OLED烧屏保修）",
+      "tags": [
+        "设计",
+        "OLED",
+        "4K",
+        "高色准",
+        "创意",
+        "专业"
+      ],
+      "refund_policy": "7天无理由退货，30天价保",
+      "customizable": false,
+      "certifications": [
+        "中国强制认证(3C)",
+        "Pantone认证",
+        "VESA DisplayHDR True Black 600"
+      ]
+    },
+    "YJ-STUDIO16-U9-RTX4090-64-4T-GRAY": {
+      "sku_id": "YJ-STUDIO16-U9-RTX4090-64-4T-GRAY",
+      "name": "云境 Studio 16 至尊版",
+      "series": "Studio",
+      "display": "16英寸 4K OLED 120Hz，DCI-P3 100%，ΔE<1",
+      "cpu": "Intel Core Ultra 9 185H",
+      "gpu": "NVIDIA GeForce RTX 4090（16GB GDDR6）",
+      "ram": "64GB DDR5 6400MHz",
+      "storage": "4TB PCIe 5.0 NVMe SSD（双盘）",
+      "battery": "99Wh，续航约6小时（轻度使用）",
+      "weight": "2.1kg",
+      "ports": [
+        "Thunderbolt4 x2",
+        "USB-A 3.2 x2",
+        "USB-C 3.2 x1",
+        "HDMI 2.1",
+        "SD卡槽",
+        "3.5mm音频"
+      ],
+      "os": "Windows 11 Pro",
+      "color": "陨石灰",
+      "price": 28999,
+      "original_price": 31999,
+      "stock": 3,
+      "warranty": "整机保修2年，电池保修1年，屏幕保修2年（OLED烧屏保修）",
+      "tags": [
+        "设计",
+        "OLED",
+        "4K",
+        "高色准",
+        "创意",
+        "专业",
+        "顶配"
+      ],
+      "refund_policy": "7天无理由退货，30天价保",
+      "customizable": false,
+      "certifications": [
+        "中国强制认证(3C)",
+        "Pantone认证",
+        "VESA DisplayHDR True Black 600"
+      ]
+    },
+    "YJ-GO15-I5-16-512-WHT": {
+      "sku_id": "YJ-GO15-I5-16-512-WHT",
+      "name": "云境 Go 15",
+      "series": "Go",
+      "display": "15.6英寸 1080P IPS 60Hz",
+      "cpu": "Intel Core i5-1340P",
+      "gpu": "Intel Iris Xe Graphics（核显）",
+      "ram": "16GB DDR4 3200MHz",
+      "storage": "512GB PCIe 3.0 NVMe SSD",
+      "battery": "54Wh，续航约10小时",
+      "weight": "1.68kg",
+      "ports": [
+        "USB-C 3.2 x1",
+        "USB-A 3.2 x2",
+        "USB-A 2.0 x1",
+        "HDMI 1.4",
+        "SD卡槽",
+        "RJ45网口",
+        "3.5mm音频"
+      ],
+      "os": "Windows 11 Home",
+      "color": "冰川白",
+      "price": 3799,
+      "original_price": 4299,
+      "stock": 84,
+      "warranty": "整机保修1年，电池保修1年",
+      "tags": [
+        "学生",
+        "入门",
+        "性价比",
+        "办公"
+      ],
+      "refund_policy": "7天无理由退货，30天价保",
+      "customizable": false,
+      "certifications": [
+        "中国强制认证(3C)"
+      ]
+    },
+    "YJ-GO15-I5-16-512-BLUE": {
+      "sku_id": "YJ-GO15-I5-16-512-BLUE",
+      "name": "云境 Go 15",
+      "series": "Go",
+      "display": "15.6英寸 1080P IPS 60Hz",
+      "cpu": "Intel Core i5-1340P",
+      "gpu": "Intel Iris Xe Graphics（核显）",
+      "ram": "16GB DDR4 3200MHz",
+      "storage": "512GB PCIe 3.0 NVMe SSD",
+      "battery": "54Wh，续航约10小时",
+      "weight": "1.68kg",
+      "ports": [
+        "USB-C 3.2 x1",
+        "USB-A 3.2 x2",
+        "USB-A 2.0 x1",
+        "HDMI 1.4",
+        "SD卡槽",
+        "RJ45网口",
+        "3.5mm音频"
+      ],
+      "os": "Windows 11 Home",
+      "color": "薄雾蓝",
+      "price": 3799,
+      "original_price": 4299,
+      "stock": 61,
+      "warranty": "整机保修1年，电池保修1年",
+      "tags": [
+        "学生",
+        "入门",
+        "性价比",
+        "办公"
+      ],
+      "refund_policy": "7天无理由退货，30天价保",
+      "customizable": false,
+      "certifications": [
+        "中国强制认证(3C)"
+      ]
+    },
+    "YJ-GO15-I7-16-512-WHT": {
+      "sku_id": "YJ-GO15-I7-16-512-WHT",
+      "name": "云境 Go 15 进阶版",
+      "series": "Go",
+      "display": "15.6英寸 1080P IPS 60Hz",
+      "cpu": "Intel Core i7-1360P",
+      "gpu": "Intel Iris Xe Graphics（核显）",
+      "ram": "16GB DDR4 3200MHz",
+      "storage": "512GB PCIe 3.0 NVMe SSD",
+      "battery": "54Wh，续航约9小时",
+      "weight": "1.68kg",
+      "ports": [
+        "USB-C 3.2 x1",
+        "USB-A 3.2 x2",
+        "USB-A 2.0 x1",
+        "HDMI 1.4",
+        "SD卡槽",
+        "RJ45网口",
+        "3.5mm音频"
+      ],
+      "os": "Windows 11 Home",
+      "color": "冰川白",
+      "price": 4599,
+      "original_price": 4999,
+      "stock": 47,
+      "warranty": "整机保修1年，电池保修1年",
+      "tags": [
+        "学生",
+        "入门",
+        "性价比",
+        "办公"
+      ],
+      "refund_policy": "7天无理由退货，30天价保",
+      "customizable": false,
+      "certifications": [
+        "中国强制认证(3C)"
+      ]
+    },
+    "YJ-GO15-I7-32-1T-WHT": {
+      "sku_id": "YJ-GO15-I7-32-1T-WHT",
+      "name": "云境 Go 15 高配版",
+      "series": "Go",
+      "display": "15.6英寸 1080P IPS 60Hz",
+      "cpu": "Intel Core i7-1360P",
+      "gpu": "Intel Iris Xe Graphics（核显）",
+      "ram": "32GB DDR4 3200MHz",
+      "storage": "1TB PCIe 3.0 NVMe SSD",
+      "battery": "54Wh，续航约9小时",
+      "weight": "1.7kg",
+      "ports": [
+        "USB-C 3.2 x1",
+        "USB-A 3.2 x2",
+        "USB-A 2.0 x1",
+        "HDMI 1.4",
+        "SD卡槽",
+        "RJ45网口",
+        "3.5mm音频"
+      ],
+      "os": "Windows 11 Home",
+      "color": "冰川白",
+      "price": 5499,
+      "original_price": 5999,
+      "stock": 33,
+      "warranty": "整机保修1年，电池保修1年",
+      "tags": [
+        "学生",
+        "入门",
+        "性价比",
+        "大内存"
+      ],
+      "refund_policy": "7天无理由退货，30天价保",
+      "customizable": false,
+      "certifications": [
+        "中国强制认证(3C)"
+      ]
+    },
+    "YJ-GO15-I7-32-1T-BLUE": {
+      "sku_id": "YJ-GO15-I7-32-1T-BLUE",
+      "name": "云境 Go 15 高配版",
+      "series": "Go",
+      "display": "15.6英寸 1080P IPS 60Hz",
+      "cpu": "Intel Core i7-1360P",
+      "gpu": "Intel Iris Xe Graphics（核显）",
+      "ram": "32GB DDR4 3200MHz",
+      "storage": "1TB PCIe 3.0 NVMe SSD",
+      "battery": "54Wh，续航约9小时",
+      "weight": "1.7kg",
+      "ports": [
+        "USB-C 3.2 x1",
+        "USB-A 3.2 x2",
+        "USB-A 2.0 x1",
+        "HDMI 1.4",
+        "SD卡槽",
+        "RJ45网口",
+        "3.5mm音频"
+      ],
+      "os": "Windows 11 Home",
+      "color": "薄雾蓝",
+      "price": 5499,
+      "original_price": 5999,
+      "stock": 19,
+      "warranty": "整机保修1年，电池保修1年",
+      "tags": [
+        "学生",
+        "入门",
+        "性价比",
+        "大内存"
+      ],
+      "refund_policy": "7天无理由退货，30天价保",
+      "customizable": false,
+      "certifications": [
+        "中国强制认证(3C)"
+      ]
+    },
+    "YJ-AIR14-AMD-R9-32-1T-SLV": {
+      "sku_id": "YJ-AIR14-AMD-R9-32-1T-SLV",
+      "name": "云境 Air 14 AMD旗舰版",
+      "series": "Air",
+      "display": "14英寸 2.5K IPS 90Hz",
+      "cpu": "AMD Ryzen 9 8945HS",
+      "gpu": "AMD Radeon 890M（核显）",
+      "ram": "32GB LPDDR5 6400MHz",
+      "storage": "1TB PCIe 4.0 NVMe SSD",
+      "battery": "70Wh，续航约12小时",
+      "weight": "1.32kg",
+      "ports": [
+        "USB-C 3.2 x2",
+        "USB-A 3.2 x2",
+        "HDMI 2.0",
+        "3.5mm音频",
+        "SD卡槽"
+      ],
+      "os": "Windows 11 Pro",
+      "color": "星云银",
+      "price": 7999,
+      "original_price": 8499,
+      "stock": 16,
+      "warranty": "整机保修1年，电池保修1年，屏幕保修1年",
+      "tags": [
+        "轻薄",
+        "AMD",
+        "大内存",
+        "专业"
+      ],
+      "refund_policy": "7天无理由退货，30天价保",
+      "customizable": false,
+      "certifications": [
+        "中国强制认证(3C)"
+      ]
+    }
+  }
+}

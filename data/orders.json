@@ -1,0 +1,314 @@
+{
+  "202606010001": {
+    "user": "138****1234",
+    "item": "云朵白羽绒服 L码",
+    "sku": "DOWN-L-WHT",
+    "price": 899.0,
+    "paid_price": 799.0,
+    "current_price": 699.0,
+    "pay_time": "2026-05-28 14:30",
+    "status": "已签收",
+    "sign_time": "2026-05-31 10:12",
+    "logistics": [
+      {
+        "time": "2026-05-29 08:00",
+        "desc": "包裹已揽收"
+      },
+      {
+        "time": "2026-05-31 10:12",
+        "desc": "已签收,签收人:本人"
+      }
+    ],
+    "carrier": "顺丰速运",
+    "tracking_no": "SF1390001234567",
+    "refundable": true,
+    "refund_count": 0,
+    "price_protect_used": 0
+  },
+  "202606010002": {
+    "user": "138****1234",
+    "item": "智能空气炸锅 5L",
+    "sku": "FRYER-5L",
+    "price": 399.0,
+    "paid_price": 399.0,
+    "current_price": 399.0,
+    "pay_time": "2026-06-09 20:15",
+    "status": "运输中",
+    "sign_time": null,
+    "logistics": [
+      {
+        "time": "2026-06-10 09:00",
+        "desc": "包裹已揽收"
+      },
+      {
+        "time": "2026-06-10 21:30",
+        "desc": "到达武汉转运中心"
+      },
+      {
+        "time": "2026-06-11 06:00",
+        "desc": "运输中,下一站长沙"
+      }
+    ],
+    "carrier": "中通快递",
+    "tracking_no": "ZT7788990011223",
+    "refundable": false,
+    "refund_count": 0,
+    "price_protect_used": 0
+  },
+  "202606010003": {
+    "user": "139****5678",
+    "item": "无线降噪耳机 Pro",
+    "sku": "EARBUD-PRO",
+    "price": 1299.0,
+    "paid_price": 1199.0,
+    "current_price": 1099.0,
+    "pay_time": "2026-06-01 11:00",
+    "status": "已签收",
+    "sign_time": "2026-06-03 15:40",
+    "logistics": [
+      {
+        "time": "2026-06-03 15:40",
+        "desc": "已签收,签收人:驿站代收"
+      }
+    ],
+    "carrier": "京东物流",
+    "tracking_no": "JD0099887766554",
+    "refundable": true,
+    "refund_count": 1,
+    "price_protect_used": 1
+  },
+  "202606010004": {
+    "user": "139****5678",
+    "item": "定制刻字钢笔礼盒",
+    "sku": "PEN-CUSTOM",
+    "price": 268.0,
+    "paid_price": 268.0,
+    "current_price": 268.0,
+    "pay_time": "2026-06-05 09:20",
+    "status": "已签收",
+    "sign_time": "2026-06-08 12:00",
+    "logistics": [
+      {
+        "time": "2026-06-08 12:00",
+        "desc": "已签收,签收人:本人"
+      }
+    ],
+    "carrier": "圆通速递",
+    "tracking_no": "YT5566778899001",
+    "refundable": false,
+    "refund_count": 0,
+    "price_protect_used": 0,
+    "note": "定制商品,不支持七天无理由"
+  },
+  "202606010005": {
+    "user": "137****9999",
+    "item": "山地自行车 27速",
+    "sku": "BIKE-27S",
+    "price": 1599.0,
+    "paid_price": 1599.0,
+    "current_price": 1599.0,
+    "pay_time": "2026-06-06 18:00",
+    "status": "待发货",
+    "sign_time": null,
+    "logistics": [],
+    "carrier": null,
+    "tracking_no": null,
+    "refundable": true,
+    "refund_count": 0,
+    "price_protect_used": 0
+  },
+  "202605200006": {
+    "user": "137****9999",
+    "item": "全棉四件套 1.8m床",
+    "sku": "BED-18-GRY",
+    "price": 459.0,
+    "paid_price": 419.0,
+    "current_price": 359.0,
+    "pay_time": "2026-05-20 10:05",
+    "status": "已签收",
+    "sign_time": "2026-05-23 09:30",
+    "logistics": [
+      {
+        "time": "2026-05-23 09:30",
+        "desc": "已签收,签收人:本人"
+      }
+    ],
+    "carrier": "韵达快递",
+    "tracking_no": "YD3344556677889",
+    "refundable": true,
+    "refund_count": 0,
+    "price_protect_used": 0
+  },
+  "202604150007": {
+    "user": "136****0000",
+    "item": "云境 Air 14 星云银 16GB+512GB",
+    "sku": "YJ-AIR14-U5-16-512-SLV",
+    "price": 6999.0,
+    "paid_price": 6499.0,
+    "current_price": 6499.0,
+    "pay_time": "2026-04-15 16:45",
+    "status": "已签收",
+    "sign_time": "2026-04-18 11:20",
+    "logistics": [
+      {
+        "time": "2026-04-18 11:20",
+        "desc": "已签收,签收人:本人"
+      }
+    ],
+    "carrier": "顺丰速运",
+    "tracking_no": "SF1390009876543",
+    "refundable": false,
+    "refund_count": 0,
+    "price_protect_used": 0,
+    "note": "已超过30天价保期与7天无理由退货期"
+  },
+  "202606080008": {
+    "user": "136****0000",
+    "item": "儿童电动牙刷",
+    "sku": "TOOTH-KID",
+    "price": 159.0,
+    "paid_price": 129.0,
+    "current_price": 129.0,
+    "pay_time": "2026-06-08 22:10",
+    "status": "物流异常",
+    "sign_time": null,
+    "logistics": [
+      {
+        "time": "2026-06-09 10:00",
+        "desc": "包裹已揽收"
+      },
+      {
+        "time": "2026-06-09 18:00",
+        "desc": "到达郑州转运中心"
+      }
+    ],
+    "carrier": "申通快递",
+    "tracking_no": "ST2211003344556",
+    "refundable": true,
+    "refund_count": 0,
+    "price_protect_used": 0,
+    "note": "物流信息已超过48小时未更新"
+  },
+  "202606100009": {
+    "user": "135****1111",
+    "item": "云境 Pro 14 深空黑 16GB+512GB",
+    "sku": "YJ-PRO14-U7-RTX4060-16-512-BLK",
+    "price": 8499.0,
+    "paid_price": 7999.0,
+    "current_price": 7999.0,
+    "pay_time": "2026-06-10 10:30",
+    "status": "运输中",
+    "sign_time": null,
+    "logistics": [
+      {
+        "time": "2026-06-10 14:00",
+        "desc": "包裹已揽收,顺丰速运"
+      },
+      {
+        "time": "2026-06-11 08:30",
+        "desc": "到达北京转运中心"
+      },
+      {
+        "time": "2026-06-12 06:00",
+        "desc": "运输中,下一站沈阳"
+      }
+    ],
+    "carrier": "顺丰速运",
+    "tracking_no": "SF1390012345678",
+    "refundable": false,
+    "refund_count": 0,
+    "price_protect_used": 0,
+    "note": "在途中,签收后7天内支持无理由退货"
+  },
+  "202606050010": {
+    "user": "135****2222",
+    "item": "云境 Air 14 AMD版 粉黛玫 16GB+512GB",
+    "sku": "YJ-AIR14-AMD-R7-16-512-ROSE",
+    "price": 5999.0,
+    "paid_price": 5499.0,
+    "current_price": 4999.0,
+    "pay_time": "2026-06-05 15:20",
+    "status": "已签收",
+    "sign_time": "2026-06-08 09:45",
+    "logistics": [
+      {
+        "time": "2026-06-05 18:00",
+        "desc": "包裹已揽收"
+      },
+      {
+        "time": "2026-06-08 09:45",
+        "desc": "已签收,签收人:本人"
+      }
+    ],
+    "carrier": "京东物流",
+    "tracking_no": "JD0011223344556",
+    "refundable": true,
+    "refund_count": 0,
+    "price_protect_used": 0,
+    "note": "7天无理由退货期至2026-06-15,30天价保期至2026-07-05,当前可申请价保差价500元"
+  },
+  "202606010011": {
+    "user": "135****3333",
+    "item": "云境 Go 15 薄雾蓝 16GB+512GB",
+    "sku": "YJ-GO15-I5-16-512-BLUE",
+    "price": 4299.0,
+    "paid_price": 3799.0,
+    "current_price": 3799.0,
+    "pay_time": "2026-06-01 09:10",
+    "status": "已签收",
+    "sign_time": "2026-06-04 14:30",
+    "logistics": [
+      {
+        "time": "2026-06-04 14:30",
+        "desc": "已签收,签收人:本人"
+      }
+    ],
+    "carrier": "中通快递",
+    "tracking_no": "ZT9900112233445",
+    "refundable": true,
+    "refund_count": 0,
+    "price_protect_used": 0,
+    "note": "7天无理由退货期已过(签收日2026-06-04),30天价保期至2026-07-04"
+  },
+  "202606120012": {
+    "user": "135****4444",
+    "item": "云境 Studio 16 陨石灰 32GB+2TB",
+    "sku": "YJ-STUDIO16-U9-RTX4080-32-2T-GRAY",
+    "price": 20999.0,
+    "paid_price": 18999.0,
+    "current_price": 18999.0,
+    "pay_time": "2026-06-12 20:05",
+    "status": "待发货",
+    "sign_time": null,
+    "logistics": [],
+    "carrier": null,
+    "tracking_no": null,
+    "refundable": true,
+    "refund_count": 0,
+    "price_protect_used": 0,
+    "note": "备货中,预计24小时内发货"
+  },
+  "202605150013": {
+    "user": "134****5555",
+    "item": "云境 Pro 14 旗舰版 深空黑 32GB+2TB",
+    "sku": "YJ-PRO14-U9-RTX4070-32-2T-BLK",
+    "price": 14999.0,
+    "paid_price": 13999.0,
+    "current_price": 13999.0,
+    "pay_time": "2026-05-15 11:00",
+    "status": "已签收",
+    "sign_time": "2026-05-17 16:20",
+    "logistics": [
+      {
+        "time": "2026-05-17 16:20",
+        "desc": "已签收,签收人:本人"
+      }
+    ],
+    "carrier": "顺丰速运",
+    "tracking_no": "SF1390007654321",
+    "refundable": false,
+    "refund_count": 0,
+    "price_protect_used": 2,
+    "note": "7天无理由退货期已过,30天价保期至2026-06-14,已申请价保2次(上限3次)"
+  }
+}

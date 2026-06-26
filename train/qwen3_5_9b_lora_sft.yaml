@@ -1,0 +1,48 @@
+# LLaMA-Factory LoRA SFT 配置 — RTX 5090 32G 优化版
+# 用法 (在 LLaMA-Factory 根目录 WSL2 内运行):
+#   llamafactory-cli train /path/to/ecom-agent-flywheel/train/qwen3_5_9b_lora_sft.yaml
+
+### model
+model_name_or_path: Qwen/Qwen3.5-9B   # 或本地路径 /root/models/Qwen3.5-9B
+trust_remote_code: true
+
+### method
+stage: sft
+do_train: true
+finetuning_type: lora
+lora_rank: 16
+lora_alpha: 32
+lora_dropout: 0.05
+# 只打 Attention + FFN，排除 SSM 状态矩阵 (in_proj_a/b/z/qkv 会爆梯度)
+lora_target: q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj
+
+### dataset (已在 data/dataset_info.json 注册为 ecom_cs_sft)
+dataset: ecom_cs_sft
+template: qwen3
+cutoff_len: 2048       # 降低显存压力，速度更快
+overwrite_cache: true
+preprocessing_num_workers: 8
+
+### output
+output_dir: saves/qwen3.5-9b-ecom-cs-v2-lora
+logging_steps: 10
+save_steps: 100
+plot_loss: true
+report_to: none
+
+### train (5090 32G: batch=2, accum=8 → 等效 batch 16, 显存更宽松)
+per_device_train_batch_size: 2
+gradient_accumulation_steps: 8
+learning_rate: 1.0e-4  # 恢复正常学习率（爆梯度根因是 lora_target，不是 lr）
+num_train_epochs: 3.0
+lr_scheduler_type: cosine
+warmup_ratio: 0.1
+max_grad_norm: 0.5    # 梯度裁剪，防止 inf
+bf16: true
+gradient_checkpointing: true
+
+### eval
+val_size: 0.05
+per_device_eval_batch_size: 1
+eval_strategy: steps
+eval_steps: 100
